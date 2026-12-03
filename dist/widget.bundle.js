@@ -1838,7 +1838,11 @@ window.XTREE_ASSET_BASE = window.XTREE_ASSET_BASE || "https://cdn.jsdelivr.net/g
   }
 
   function handleEvent(ev) {
-    if (ev.isTest && !(fd.countTests === true)) return handleTest(ev);
+    // Emulated events: StreamElements marks most with isTest, but not all (an emulated
+    // community gift arrives without it). Inside the editor every event is therefore a
+    // test; the OBS browser source (not editor mode) is what counts real events, and the
+    // editor picks up its saves through kvstore:update.
+    if ((ev.isTest || isEditor) && !(fd.countTests === true)) return handleTest(ev);
     campaign.expireTemps();
     const res = campaign.apply(ev);
     if (res.duplicate) return;
