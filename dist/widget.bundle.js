@@ -1947,7 +1947,10 @@ window.XTREE_ASSET_BASE = window.XTREE_ASSET_BASE || "https://cdn.jsdelivr.net/g
       }
       return;
     }
-    if (L === 'widget-button') {
+    // Buttons: documented as listener 'widget-button'; the live editor actually sends
+    // listener 'event:test' with event.listener === 'widget-button' (observed Dec 2026).
+    const isButton = L === 'widget-button' || (L === 'event:test' && detail.event && detail.event.listener === 'widget-button');
+    if (isButton) {
       const f = detail.event && detail.event.field;
       const kind = (X.Fields.DEFAULTS[f] !== undefined && typeof X.Fields.DEFAULTS[f] === 'string') ? X.Fields.DEFAULTS[f] : null;
       if (!kind) return;
